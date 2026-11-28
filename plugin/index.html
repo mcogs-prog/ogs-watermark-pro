@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>OGŚ Watermark PRO v3.0.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div class="hdr">
+      <div>
+        <div class="title">OGŚ Watermark PRO</div>
+        <div class="sub">v3.0.0 • made in OGŚ 2026</div>
+      </div>
+      <div class="hdr-tools">
+        <select id="selLang" class="mini-sel" title="Język">
+          <option value="pl" selected>PL</option>
+          <option value="en">EN</option>
+          <option value="lt">LT</option>
+          <option value="de">DE</option>
+        </select>
+        <button id="btnTheme" class="btn-sm" title="Motyw">☀</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <span class="lbl" data-i18n="presets">Presety</span>
+        <button id="btnSavePreset" class="btn-sm">Zapisz P1</button>
+      </div>
+      <div class="row" id="presetBar" style="margin-top:6px;">
+        <button class="btn-preset flex-1 active" data-slot="1">P1</button>
+        <button class="btn-preset flex-1" data-slot="2">P2</button>
+        <button class="btn-preset flex-1" data-slot="3">P3</button>
+        <button class="btn-preset flex-1" data-slot="4">P4</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl" data-i18n="mode">Tryb znaku wodnego</div>
+      <div class="row" style="margin-top:5px;">
+        <button class="btn-mode flex-1 active" data-mode="text" data-i18n="modeText">Tekst</button>
+        <button class="btn-mode flex-1" data-mode="logo" data-i18n="modeLogo">Logo</button>
+        <button class="btn-mode flex-1" data-mode="both" data-i18n="modeBoth">Tekst+Logo</button>
+      </div>
+
+      <div id="textBoxGroup" style="margin-top:8px;">
+        <label class="lbl" for="txtLine1" data-i18n="line1">Linia 1 (podpis / copyright)</label>
+        <input id="txtLine1" type="text" value="© Waldemar A. Dylewski" />
+
+        <label class="lbl" for="txtLine2" style="margin-top:6px;" data-i18n="line2">Linia 2 ({YEAR} {DATE} {DOC})</label>
+        <input id="txtLine2" type="text" placeholder="np. {YEAR} • {DOC}" />
+
+        <label class="lbl" for="selFont" style="margin-top:6px;" data-i18n="font">Czcionka</label>
+        <select id="selFont">
+          <option value="Arial-BoldMT" selected>Arial Bold</option>
+          <option value="ArialMT">Arial Regular</option>
+          <option value="SegoeUI-Bold">Segoe UI Bold</option>
+          <option value="SegoeUI">Segoe UI</option>
+          <option value="Verdana-Bold">Verdana Bold</option>
+          <option value="Tahoma-Bold">Tahoma Bold</option>
+          <option value="TrebuchetMS-Bold">Trebuchet MS Bold</option>
+          <option value="Calibri-Bold">Calibri Bold</option>
+          <option value="Impact">Impact (Gruby)</option>
+          <option value="Georgia-Bold">Georgia Bold (Szeryf)</option>
+          <option value="Georgia-Italic">Georgia Italic (Kursywa)</option>
+          <option value="TimesNewRomanPS-BoldMT">Times New Roman Bold</option>
+          <option value="TimesNewRomanPS-ItalicMT">Times New Roman Italic</option>
+          <option value="Cambria-Bold">Cambria Bold</option>
+          <option value="PalatinoLinotype-Bold">Palatino Linotype Bold</option>
+          <option value="SegoeScript-Bold">Segoe Script (Podpis)</option>
+          <option value="Gabriola">Gabriola (Elegancka)</option>
+          <option value="InkFree">Ink Free (Odręczna)</option>
+          <option value="Consolas-Bold">Consolas Bold (Mono)</option>
+          <option value="CourierNewPS-BoldMT">Courier New Bold (Mono)</option>
+        </select>
+
+        <div class="row" style="margin-top:6px;">
+          <div class="flex-1" style="margin-right:4px;">
+            <label class="lbl" for="selColor" data-i18n="color">Kolor</label>
+            <select id="selColor">
+              <option value="#FFFFFF" selected>Biały (#FFFFFF)</option>
+              <option value="#000000">Czarny (#000000)</option>
+              <option value="#D4AF37">Złoty (#D4AF37)</option>
+              <option value="custom">Własny HEX</option>
+            </select>
+          </div>
+          <div class="flex-1">
+            <label class="lbl" for="txtHex">HEX</label>
+            <input id="txtHex" type="text" value="#FF6600" />
+          </div>
+        </div>
+      </div>
+
+      <div id="logoBoxGroup" style="margin-top:8px;display:none;">
+        <div class="lbl" data-i18n="logoFile">Plik logo (PNG / JPG / WEBP)</div>
+        <button id="btnPickLogo" class="btn-sec full-w" style="margin-top:4px;" data-i18n="pickLogo">Wybierz logo...</button>
+        <div id="txtLogoName" class="hint">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl" data-i18n="position">Pozycja i układ</div>
+      <div class="row" style="margin-top:5px;">
+        <button class="btn-pos flex-1" data-pos="TL" data-i18n="posTL">↖ Lewy górny</button>
+        <button class="btn-pos flex-1" data-pos="TR" data-i18n="posTR">↗ Prawy górny</button>
+      </div>
+      <div class="row" style="margin-top:4px;">
+        <button class="btn-pos flex-1 active" data-pos="BL" data-i18n="posBL">↙ Lewy dolny</button>
+        <button class="btn-pos flex-1" data-pos="BR" data-i18n="posBR">↘ Prawy dolny</button>
+      </div>
+      <button class="btn-pos full-w" data-pos="C" style="margin-top:4px;" data-i18n="posC">● Środek kadru</button>
+
+      <label class="chk" style="margin-top:8px;"><input type="checkbox" id="chkAllCorners" /> <span data-i18n="allCorners">Wstaw we wszystkie 4 rogi</span></label>
+      <label class="chk"><input type="checkbox" id="chkTile" /> <span data-i18n="tileGrid">Siatka kafelków po skosie</span></label>
+
+      <div class="slider-row">
+        <div class="row-between"><span class="lbl" data-i18n="scale">Skala (% szerokości)</span><span id="valScale" class="val">22%</span></div>
+        <input id="sldScale" type="range" min="5" max="60" value="22" />
+      </div>
+
+      <div class="slider-row">
+        <div class="row-between"><span class="lbl" data-i18n="margin">Margines (%)</span><span id="valMargin" class="val">4%</span></div>
+        <input id="sldMargin" type="range" min="0" max="15" value="4" />
+      </div>
+
+      <div class="slider-row">
+        <div class="row-between"><span class="lbl" data-i18n="opacity">Krycie (%)</span><span id="valOpacity" class="val">85%</span></div>
+        <input id="sldOpacity" type="range" min="10" max="100" value="85" />
+      </div>
+
+      <div class="slider-row">
+        <div class="row-between"><span class="lbl" data-i18n="angle">Obrót / kąt (°)</span><span id="valAngle" class="val">0°</span></div>
+        <input id="sldAngle" type="range" min="-45" max="45" value="0" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl" data-i18n="security">🛡 Ochrona i warstwa</div>
+      <label class="chk" style="margin-top:4px;"><input type="checkbox" id="chkGroupWatermark" checked /> <span data-i18n="grpLayer">Grupuj w „OGŚ Watermark v3.0”</span></label>
+      <label class="chk"><input type="checkbox" id="chkSmartObject" /> <span data-i18n="smartObj">Konwertuj na Smart Object (ochrona)</span></label>
+      <label class="chk"><input type="checkbox" id="chkMicroGrid" /> <span data-i18n="microGrid">Subtelna mikrosiatka ochronna</span></label>
+    </div>
+
+    <div class="actions">
+      <button id="btnApply" class="btn-primary full-w" data-i18n="applyBtn">Wstaw znak wodny (v3.0.0)</button>
+      <button id="btnClearMarks" class="btn-sec full-w" data-i18n="clearBtn">Usuń warstwy OGŚ Watermark</button>
+    </div>
+
+    <div id="statusBar" class="status">Gotowy • OGŚ Watermark PRO v3.0.0</div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

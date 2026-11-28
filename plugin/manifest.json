@@ -1,0 +1,30 @@
+{
+  "manifestVersion": 5,
+  "id": "pl.ogs.watermark.pro",
+  "name": "OGŚ Watermark PRO",
+  "version": "3.0.0",
+  "main": "index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "24.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "ogsWatermarkPanel",
+      "label": {
+        "default": "OGŚ Watermark PRO"
+      },
+      "minimumSize": { "width": 265, "height": 540 },
+      "maximumSize": { "width": 540, "height": 1000 },
+      "preferredDockedSize": { "width": 310, "height": 760 },
+      "preferredFloatingSize": { "width": 325, "height": 780 },
+      "icons": [
+        { "width": 23, "height": 23, "path": "icon.png", "scale": [ 1 ], "theme": [ "all" ] }
+      ]
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "request"
+  }
+}
